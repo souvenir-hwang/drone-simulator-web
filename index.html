@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>드론 시뮬레이터</title>
-  <script type="module" crossorigin src="./assets/index-DjMOeEOE.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BJ7bA-jR.css">
+  <script type="module" crossorigin src="./assets/index-B46iQW5q.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DPGA8qV3.css">
 </head>
 <body>
 <div id="hud"></div>
@@ -40,6 +40,7 @@
     <div class="cb" id="bDevZ" hidden><div><b>앞뒤</b> <span class="v">-</span> <span class="mono r">-</span></div><div class="track"><div class="zone"></div><i></i></div></div>
   </div>
 </div>
+<div id="taClock" hidden></div>
 <div id="bTimer" hidden></div>
 <div id="cTimer" hidden></div>
 <div id="bTarget" hidden></div>
@@ -58,11 +59,12 @@
       <button data-act="basic"><b>1. 기초 비행 코스</b><small>조종 축 일부를 잠그고 하는 기초 훈련 코스 (엘리베이터 비행 등)</small></button>
       <button data-act="course"><b>2. 실기 코스 연습</b><small>1종 실기시험 코스 — 전체 또는 기동 하나를 골라 연습하고 결과를 확인합니다</small></button>
       <button data-act="inhouse"><b>3. 사내드론비행자격 실기평가</b><small>실기 코스와 같은 방식 — 비상조작과 정상접근 및 착륙을 뺀 이륙·정지·직진후진·삼각·원주·측풍접근 및 착륙. 전체 또는 기동 하나를 골라 연습합니다</small></button>
-      <button data-act="free"><b>4. 자유 비행</b><small>자유롭게 날려 보며 조종과 시점을 익힙니다</small></button>
-      <button data-act="pad"><b>5. 조종기 설정·진단</b><small>조종기 연결 확인, 스틱 값 보기, DJI 조종기 연결</small></button>
+      <button data-act="timeattack"><b>4. 타임어택</b><small>1종 실기시험 기동 8가지 중 하나를 골라 통과하는 시간을 재고, 시간과 통과 결과(S/U)를 함께 기록합니다</small></button>
+      <button data-act="free"><b>5. 자유 비행</b><small>자유롭게 날려 보며 조종과 시점을 익힙니다</small></button>
+      <button data-act="pad"><b>6. 조종기 설정·진단</b><small>조종기 연결 확인, 스틱 값 보기, DJI 조종기 연결</small></button>
     </div>
     <div class="mm-foot"><span id="mmPad" class="mono"></span><button id="mmResume" hidden>비행으로 돌아가기 (Esc)</button></div>
-    <div class="mono mm-keys">숫자 1~5로 선택 · 비행 중 Esc 또는 위쪽 ☰ 메뉴로 돌아옵니다 · C 설정창 · M 비행 모드 · 도움말은 화면 왼쪽 아래</div>
+    <div class="mono mm-keys">숫자 1~6으로 선택 · 비행 중 Esc 또는 위쪽 ☰ 메뉴로 돌아옵니다 · C 설정창 · M 비행 모드 · 도움말은 화면 왼쪽 아래</div>
   </div>
 </div>
 <div id="diag" hidden>
