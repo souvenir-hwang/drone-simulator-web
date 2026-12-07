@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>드론 시뮬레이터</title>
-  <script type="module" crossorigin src="./assets/index-1TlFnDfh.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D88kJ7Za.css">
+  <script type="module" crossorigin src="./assets/index-jK8vl0QE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dl2iHI9C.css">
 </head>
 <body>
 <div id="hud"></div>
-<div id="help">W/S: 상승/하강 · A/D: 반시계/시계 회전 · ↑/↓/←/→: 전진/후진/좌/우 · 1~4: 화면 모드 · V: 모드 순환 · Tab: 큰/작은 화면 바꾸기 · Q/E (PageUp/PageDown): 짐벌 위/아래 · Z/X: 짐벌 정면/아래(X는 실기 코스의 비상조작 단계에서만 비상 구호) · Home: 짐벌 기본값 · 마우스 드래그/휠/더블클릭: 조종자 시선·확대·정면 · M: 비행 모드(GPS/자세) · R: 리셋 · C: 설정창 · 모델 파일(.glb/.fbx)을 창에 끌어다 놓으면 드론 교체</div>
+<div id="help">W/S: 상승/하강 · A/D: 반시계/시계 회전 · ↑/↓/←/→: 전진/후진/좌/우 · 1~4: 화면 모드 · V: 모드 순환 · Tab: 큰/작은 화면 바꾸기 · Q/E (PageUp/PageDown): 짐벌 위/아래 · Z/X: 짐벌 정면/아래(X는 실기 코스의 비상조작 단계에서만 비상 구호) · Home: 짐벌 기본값 · 마우스 드래그/휠/더블클릭: 조종자 시선·확대·정면 · 휠 누르고 위/아래: 눈높이(1.7~10m) · Backspace: 계속 연습에서 이번 바퀴 다시 · M: 비행 모드(GPS/자세) · R: 리셋 · C: 설정창 · 모델 파일(.glb/.fbx)을 창에 끌어다 놓으면 드론 교체</div>
 <div id="viewbar">
   <button id="menuBtn" title="Esc">☰ 메뉴</button>
   <button data-mode="pilot" title="키 1">조종자 시점</button>
@@ -27,22 +27,27 @@
   <div class="ch"><b id="cgroup"></b> <span id="cstep"></span> <span class="cbtns"><button id="cMenu">코스 선택</button><button id="cReport">결과</button><button id="cSkip">건너뛰기</button><button id="cRestart">처음부터</button><button id="cExit">종료</button></span></div>
   <div class="ct" id="ctitle"></div>
   <div class="mono" id="chint"></div>
+  <label class="grid3" hidden><input type="checkbox">드론 시점 3×3 안내선</label>
+  <label class="diagview" hidden><input type="checkbox">대각선 시점 화면 (오른쪽 위)</label>
   <div class="cbars" id="cbars"></div>
   <div class="mono" id="cstatus"></div>
 </div>
 <div id="basic" hidden>
-  <div class="ch"><b>기초 비행 코스</b> <span class="cbtns"><button id="bMenu">코스 선택</button><button id="bNext">다음 단계 ▶</button><button id="bLoopEnd" hidden>연습 종료·요약</button><button id="bRestart">처음부터</button><button id="bExit">종료</button></span></div>
-  <div class="ct" id="btitle"></div>
-  <div class="mono" id="bhint"></div>
+  <div class="ch"><b>기초 비행 코스</b> <span class="cbtns"><button id="bMenu">코스 선택</button><button id="bNext">다음 단계 ▶</button><button id="bRetry" title="키 Backspace" hidden>이번 바퀴 다시 (Backspace)</button><button id="bLoopEnd" hidden>연습 종료·요약</button><button id="bRestart">처음부터</button><button id="bExit">종료</button></span></div>
+  <div class="ct"><span id="btitle"></span> <button type="button" id="bHintBtn" aria-expanded="false" aria-controls="bhint">설명 보기 ▼</button></div>
+  <div class="mono" id="bhint" hidden></div>
   <div class="mono" id="bstatus"></div>
+  <label class="grid3" hidden><input type="checkbox">드론 시점 3×3 안내선</label>
   <div id="bBars" hidden>
     <div class="cb" id="bDev"><div><b>위치</b> <span class="v">-</span> <span class="mono">허용 1m (+ 바깥쪽 / - 안쪽)</span></div><div class="track"><div class="zone"></div><i></i></div></div>
     <div class="cb" id="bDevZ" hidden><div><b>앞뒤</b> <span class="v">-</span> <span class="mono r">-</span></div><div class="track"><div class="zone"></div><i></i></div></div>
   </div>
 </div>
+<div id="freeCourseBar" hidden><span>코스 표시</span><button type="button" data-fc="">없음</button><button type="button" data-fc="full">실기</button><button type="button" data-fc="inhouse">사내</button></div>
 <div id="taClock" hidden></div>
 <div id="taNext" hidden></div>
 <div id="bLap" hidden></div>
+<div id="bTrack" hidden></div>
 <div id="bTimer" hidden></div>
 <div id="cTimer" hidden></div>
 <div id="bTarget" hidden></div>
@@ -79,7 +84,9 @@
     <details class="dhelp"><summary>RC 2 연결 방법 (처음 한 번 드라이버 설치 필요) · 되돌리는 방법</summary>
       <div class="mono"><b>[1] 준비 (PC마다 처음 한 번)</b><br>
       1. RC 2를 USB로 연결하고 <b>DJI Assistant 2는 완전히 종료</b>합니다.<br>
-      2. <b>Zadig</b>(zadig.akeo.ie)를 받아 <b>관리자 권한</b>으로 실행합니다.<br>
+      2. <span class="zWeb"><b>Zadig</b>(zadig.akeo.ie)를 받아 <b>관리자 권한</b>으로 실행합니다.</span><span class="zDesk" hidden>아래 <b>Zadig 열기</b>를 누르고, Windows 확인창에서 <b>예</b>를 누릅니다.</span><br>
+      <span class="zWeb zadigBox"><svg class="qr" viewBox="0 0 33 33" role="img" aria-label="Zadig 다운로드 사이트 QR 코드" shape-rendering="crispEdges"><rect width="33" height="33" fill="#fff"/><path fill="#000" d="M4 4h7v1h-7zM13 4h7v1h-7zM22 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM18 5h3v1h-3zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM14 6h3v1h-3zM22 6h1v1h-1zM24 6h3v1h-3zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h3v1h-3zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h2v1h-2zM17 8h3v1h-3zM22 8h1v1h-1zM24 8h3v1h-3zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h3v1h-3zM18 9h3v1h-3zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h7v1h-7zM13 11h2v1h-2zM17 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM13 12h3v1h-3zM17 12h1v1h-1zM19 12h2v1h-2zM24 12h1v1h-1zM27 12h1v1h-1zM4 13h1v1h-1zM7 13h2v1h-2zM20 13h3v1h-3zM28 13h1v1h-1zM5 14h1v1h-1zM10 14h3v1h-3zM14 14h3v1h-3zM18 14h1v1h-1zM22 14h1v1h-1zM26 14h3v1h-3zM4 15h2v1h-2zM9 15h1v1h-1zM11 15h2v1h-2zM15 15h1v1h-1zM17 15h3v1h-3zM23 15h2v1h-2zM27 15h1v1h-1zM6 16h1v1h-1zM10 16h4v1h-4zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h4v1h-4zM25 16h1v1h-1zM27 16h2v1h-2zM5 17h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h3v1h-3zM25 17h1v1h-1zM28 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h2v1h-2zM12 18h2v1h-2zM20 18h4v1h-4zM26 18h3v1h-3zM5 19h1v1h-1zM7 19h1v1h-1zM9 19h1v1h-1zM12 19h4v1h-4zM17 19h2v1h-2zM20 19h2v1h-2zM24 19h1v1h-1zM27 19h1v1h-1zM4 20h1v1h-1zM10 20h1v1h-1zM16 20h10v1h-10zM12 21h2v1h-2zM15 21h2v1h-2zM19 21h2v1h-2zM24 21h2v1h-2zM27 21h2v1h-2zM4 22h7v1h-7zM13 22h1v1h-1zM15 22h3v1h-3zM19 22h2v1h-2zM22 22h1v1h-1zM24 22h2v1h-2zM27 22h2v1h-2zM4 23h1v1h-1zM10 23h1v1h-1zM14 23h1v1h-1zM16 23h5v1h-5zM24 23h2v1h-2zM27 23h2v1h-2zM4 24h1v1h-1zM6 24h3v1h-3zM10 24h1v1h-1zM12 24h4v1h-4zM18 24h1v1h-1zM20 24h6v1h-6zM27 24h2v1h-2zM4 25h1v1h-1zM6 25h3v1h-3zM10 25h1v1h-1zM15 25h1v1h-1zM20 25h1v1h-1zM23 25h4v1h-4zM4 26h1v1h-1zM6 26h3v1h-3zM10 26h1v1h-1zM12 26h3v1h-3zM17 26h1v1h-1zM19 26h2v1h-2zM24 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM19 27h4v1h-4zM24 27h2v1h-2zM27 27h1v1h-1zM4 28h7v1h-7zM12 28h1v1h-1zM16 28h1v1h-1zM19 28h5v1h-5zM27 28h2v1h-2z"/></svg><span>휴대폰 카메라로 찍으면 Zadig 다운로드 사이트(zadig.akeo.ie)가 열립니다. Zadig은 Windows 프로그램이라 받아서 실행하는 것은 PC에서 합니다.</span></span>
+      <span class="zDesk zadigBox" hidden><button type="button" id="zadigOpen">Zadig 열기</button><span>설치판에 함께 들어 있는 Zadig 2.9입니다(제작: Akeo Consulting, GPLv3 · 소스 github.com/pbatard/libwdi).</span></span>
       3. 메뉴 <b>Options → List All Devices</b>를 체크합니다.<br>
       4. 목록에서 <b>BULK Interface (Interface 0)</b>를 고르고, 아래쪽 USB ID가 <b>2CA3 1021 00</b>인지 확인합니다. (MTP Interface 1, ADB Interface 2, 다른 장치는 건드리지 않습니다.)<br>
       5. 드라이버 칸을 <b>WinUSB</b>로 맞추고 <b>Replace Driver</b>를 누릅니다. 1~2분 걸릴 수 있습니다.<br>
@@ -88,7 +95,8 @@
       <b>[3] 되돌리기</b> (DJI Assistant 2가 RC 2를 못 잡을 때): Zadig에서 같은 <b>BULK Interface (Interface 0)</b>를 고르고 드라이버를 <b>libusb-win32</b>로 바꿔 Replace Driver. 안 되면 DJI Assistant 2를 다시 설치하거나, 장치 관리자에서 해당 장치를 '드라이버 소프트웨어 삭제'로 제거한 뒤 RC 2를 다시 꽂습니다.<br>
       <b>RC-N1</b>은 드라이버 설치 없이 '연결' 버튼만 누르면 됩니다.</div>
     </details>
-    <div class="row"><button id="djiConnect">연결</button><button id="djiConnectUsb">RC 2 연결 (USB)</button><button id="djiDisconnect">연결 해제</button><span class="mono" id="djiStatus"></span></div>
+    <div class="row"><button id="djiConnect">연결</button><button id="djiConnectUsb">RC 2 연결 (USB)</button><button id="djiDisconnect">연결 해제</button><span class="mono" id="djiStatus"></span><span class="mono" id="djiAutoNote"></span></div>
+    <div class="row"><label class="chk"><input type="checkbox" id="autoConn">조종기가 꽂혀 있으면 자동으로 연결 (RC-N1 · RC 2, 시작할 때·꽂을 때)</label></div>
     <div class="dwarn mono" id="djiErr"></div>
     <div id="djiAxes"></div>
     <div class="mono" id="djiBtns"></div>
@@ -107,8 +115,10 @@
 
 <div id="panel" style="display:none">
   <h3>설정</h3>
+  <details class="sec" data-sec="pad"><summary>조종기</summary>
   <div class="row"><span class="lab">조종기 (USB 연결 후 스틱을 한 번 움직여야 인식됩니다)</span>
     <select id="padSel" style="width:100%"></select></div>
+  <div class="row"><label class="chk"><input type="checkbox" id="autoConn2">DJI 조종기(RC-N1 · RC 2)가 꽂혀 있으면 자동으로 연결</label></div>
   <div id="chRows"></div>
   <div class="row"><span class="lab">방금 움직인 입력 (스틱·휠·버튼을 움직이면 번호가 나옵니다)</span><div id="watchLive" class="mono big">-</div></div>
   <div class="row"><span class="lab">원시 축 값 (스틱을 움직여 어느 축인지 확인)</span><div id="raw" class="mono">-</div></div>
@@ -116,6 +126,8 @@
   <div class="row"><button id="presetSave">조종기 설정을 파일로 저장</button><button id="presetLoad">조종기 설정 파일 불러오기</button></div>
   <input type="file" id="presetFile" accept=".json,application/json" hidden>
   <div class="mono">위에서 고른 조종기의 롤·피치·스로틀·요 축, 중립값, 데드밴드·엑스포, 짐벌·줌 축 설정을 파일(.json)로 저장하고, 다른 PC나 설정을 다시 할 때 불러옵니다. 불러오면 지금 선택된 조종기에 적용됩니다.</div>
+  </details>
+  <details class="sec" data-sec="sens"><summary>조종 민감도</summary>
   <div class="sl"><span style="width:70px">데드밴드</span><input type="range" id="db" min="0" max="0.2" step="0.01"></div>
   <div class="sl"><span style="width:70px">엑스포</span><input type="range" id="ex" min="0" max="0.8" step="0.05"></div>
   <div class="mono" style="margin-top:6px">조종 민감도 [임의 범위 0.3~1.5배] — 1.0이 기본입니다. 클수록 스틱을 조금만 움직여도 크게 반응하고, 작을수록 최대 입력이 줄어 부드럽게 움직입니다(키보드 입력에도 적용). '전체 통합'은 네 축을 한꺼번에 같은 값으로 맞추고, 그 뒤 축별로 따로 고칠 수 있습니다.</div>
@@ -124,25 +136,34 @@
   <div class="sl"><span style="width:96px">피치 (전후 이동)</span><input type="range" id="sPitch" min="0.3" max="1.5" step="0.05"><span id="sPitchv" class="mono"></span></div>
   <div class="sl"><span style="width:96px">스로틀 (상승·하강)</span><input type="range" id="sThrottle" min="0.3" max="1.5" step="0.05"><span id="sThrottlev" class="mono"></span></div>
   <div class="sl"><span style="width:96px">요 (회전)</span><input type="range" id="sYaw" min="0.3" max="1.5" step="0.05"><span id="sYawv" class="mono"></span><button id="sensReset">모두 1.0으로</button></div>
-  <hr>
-  <h3>기체·비행 모드</h3>
+  </details>
+  <details class="sec" data-sec="craft"><summary>기체·비행 모드</summary>
   <div class="mono">기종은 메인 메뉴(☰ 메뉴)의 기종 선택에서 바꿉니다.</div>
   <div class="mono" id="acInfo"></div>
   <div class="mono">GPS 모드: 스틱을 놓으면 그 자리에 멈춥니다. 자세(ATTI) 모드: 놓으면 기체는 수평으로 돌아오지만 관성으로 계속 미끄러집니다. 고도는 두 모드 모두 유지됩니다. (M 키로 전환)</div>
   <div class="sl"><span style="width:150px">GPS 브레이크 강도 [임의 기준]</span><input type="range" id="gpsBrake" min="0.5" max="2" step="0.1"><span id="gpsBrakev" class="mono"></span></div>
   <div class="mono">GPS 모드에서 스틱을 놓았을 때 멈추는 힘의 배율입니다. 1.0은 예전 값(기본값은 1.3), 클수록 빨리 멈추고 작을수록 천천히 미끄러집니다. 브레이크를 강하게 하면 멈출 때 기체가 더 많이 기울어집니다(최대 60°).</div>
-  <hr>
-  <h3>실기 연습 (무인멀티콥터 1종)</h3>
+  </details>
+  <details class="sec" data-sec="course"><summary>코스 판정 (허용범위)</summary>
+  <h4>삼각비행 위/아래(고도) 허용범위</h4>
+  <div class="sl"><span style="width:96px">기초 비행</span><input type="range" id="tolBasic" min="0.5" max="2" step="0.1"><span id="tolBasicv" class="mono"></span></div>
+  <div class="sl"><span style="width:96px">사내 평가</span><input type="range" id="tolInhouse" min="0.5" max="2" step="0.1"><span id="tolInhousev" class="mono"></span></div>
+  <div class="sl"><span style="width:96px">실기 연습</span><input type="range" id="tolFull" min="0.5" max="2" step="0.1"><span id="tolFullv" class="mono"></span></div>
+  <div class="row"><button id="tolReset">처음 값으로</button></div>
+  <div class="mono">삼각비행 기동에만 적용합니다. 처음 값: 기초 ±1.0m, 사내 ±1.0m, 실기 ±0.5m(공식). 바꾼 값은 코스를 새로 시작하거나 '처음부터'를 누를 때(기초 계속 연습은 다음 바퀴) 적용됩니다. 타임어택은 항상 공식 ±0.5m로 판정합니다.</div>
+  <h4>실기 연습 (무인멀티콥터 1종)</h4>
   <div class="mono">K 키 또는 위쪽 '실기 연습' 버튼을 누르면 연습할 코스(전체 또는 기동 하나)를 고르는 창이 열립니다. 코스·허용범위·비행 순서는 한국교통안전공단 공식 문서 기준이고, 결과의 [임의]·[해석] 표시는 문서에 수치가 없어 제가 정한 기준입니다. 정리: docs/실기시험_1종_공식기준_정리.md</div>
   <div class="sl"><span style="width:150px">이탈 허용 시간 [임의 기준]</span><input type="range" id="climit" min="0.5" max="10" step="0.5"><span id="climitv" class="mono"></span></div>
-  <hr>
-  <h3>시점</h3>
-  <div class="sl"><span style="width:96px">조종자 좌우(X)</span><input type="range" id="px" min="-30" max="30" step="0.5"><span id="pxv" class="mono"></span></div>
-  <div class="sl"><span style="width:96px">조종자 앞뒤(Z)</span><input type="range" id="pz" min="-30" max="30" step="0.5"><span id="pzv" class="mono"></span></div>
-  <div class="sl"><span style="width:96px">조종자 눈높이</span><input type="range" id="py" min="0.5" max="3" step="0.1"><span id="pyv" class="mono"></span></div>
+  </details>
+  <details class="sec" data-sec="view"><summary>시점</summary>
+  <div class="sl"><span style="width:96px">조종자 좌우(X)<br><small>자유 비행 전용</small></span><input type="range" id="px" min="-30" max="30" step="0.5"><span id="pxv" class="mono"></span></div>
+  <div class="sl"><span style="width:96px">조종자 앞뒤(Z)<br><small>자유 비행 전용</small></span><input type="range" id="pz" min="-30" max="30" step="0.5"><span id="pzv" class="mono"></span></div>
+  <div class="sl"><span style="width:96px">조종자 눈높이</span><input type="range" id="py" min="1.7" max="10" step="0.1"><span id="pyv" class="mono"></span></div>
   <div class="sl"><span style="width:96px">화각(작을수록 확대)</span><input type="range" id="pz2" min="5" max="90" step="1"><span id="pz2v" class="mono"></span></div>
-  <div class="mono">조종자 위치는 지면 기준 미터(m)이며, 드론은 처음 (0,0)에서 출발합니다. 앞쪽(-Z)이 드론 이륙 시 정면 방향입니다. 실기 연습에서는 시선이 고정입니다: 마우스 왼쪽 드래그로 고개를 돌리고, 휠로 확대/축소, 더블클릭하면 정면으로 돌아옵니다. 자유 비행에서는 아래 체크를 켜 두면 시선만 드론을 따라가고(위치·확대는 그대로), 끄면 같은 방식으로 직접 돌립니다.</div>
+  <div class="mono">눈높이는 조종자 시점 화면에서 마우스 휠을 누른 채 위아래로 끌어도 바뀝니다(1.7~10m, 올라간 만큼 시선을 숙임, 코스를 새로 시작하거나 더블클릭하면 1.7m). 조종자 좌우·앞뒤는 자유 비행에만 적용됩니다(기초·실기·사내·타임어택은 조종자 자리 고정이며, 자유 비행에서도 '코스 표시'를 켜면 P 자리 고정). 조종자 위치는 지면 기준 미터(m)이며, 드론은 처음 (0,0)에서 출발합니다. 앞쪽(-Z)이 드론 이륙 시 정면 방향입니다. 실기 연습에서는 시선이 고정입니다: 마우스 왼쪽 드래그로 고개를 돌리고, 휠로 확대/축소, 더블클릭하면 정면으로 돌아옵니다. 자유 비행에서는 아래 체크를 켜 두면 시선만 드론을 따라가고(위치·확대는 그대로), 끄면 같은 방식으로 직접 돌립니다.</div>
   <div class="row"><label class="chk"><input type="checkbox" id="pfollow">자유 비행에서 조종자 시선이 드론을 따라감</label></div>
+  </details>
+  <details class="sec" data-sec="gimbal"><summary>짐벌·카메라 줌</summary>
   <div class="sl"><span style="width:96px">짐벌 기울기</span><input type="range" id="gb" min="-90" max="30" step="1"><span id="gbv" class="mono"></span></div>
   <div class="sl"><span style="width:96px">짐벌 기본값</span><input type="range" id="gbd" min="-90" max="30" step="1"><span id="gbdv" class="mono"></span><button id="gbReset">기본값으로</button></div>
   <div class="row"><span class="lab">조종기로 짐벌 조절 (다이얼/레버 축은 '속도'로 위아래 조절, 버튼은 누르면 정면(0°)/바로 아래(-90°)로 부드럽게 이동. 위/아래 조절을 하면 이동이 멈춥니다)</span>
@@ -152,12 +173,13 @@
   <div class="row"><span class="lab">조종기로 카메라 줌 (축 값은 '속도'로 동작. 자동 = DJI 조종기는 축 5 스크롤 휠, 그 외는 사용 안 함)</span>
     <select id="zAxis"></select><label class="chk"><input type="checkbox" id="zInv">반전(확대↔축소)</label></div>
   <div class="mono">줌은 드론 시점 화면에만 적용되며 1배~8배입니다(배율 범위·속도는 [임의] 값).</div>
-  <hr>
-  <h3>드론 모델</h3>
+  </details>
+  <details class="sec" data-sec="model"><summary>드론 모델</summary>
   <div class="row"><button id="modelBtn">모델 불러오기</button><button id="defBtn">선택한 기종의 기본 모델로</button><button id="rotBtn">방향 90° 회전</button></div>
   <input type="file" id="fileIn" accept=".glb,.gltf,.fbx" hidden>
   <div class="sl"><span style="width:70px">크기 배율</span><input type="range" id="scl" min="0.3" max="3" step="0.05" value="1"></div>
   <div class="mono">.glb 권장 (.gltf는 외부 파일 참조가 있으면 불러오지 못할 수 있습니다). 모델의 앞쪽은 -Z 방향이어야 하며, 다르면 '방향 90° 회전'으로 맞춥니다.</div>
+  </details>
 </div>
 
 </body>
