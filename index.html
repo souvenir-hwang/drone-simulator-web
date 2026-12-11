@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>드론 시뮬레이터</title>
-  <script type="module" crossorigin src="./assets/index-CNsw8oG3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C4aKHPOv.css">
+  <script type="module" crossorigin src="./assets/index-Ds0D2cX7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dlporhim.css">
 </head>
 <body>
 <div id="hud"></div>
-<div id="help">W/S: 상승/하강 · A/D: 반시계/시계 회전 · ↑/↓/←/→: 전진/후진/좌/우 · 1~4: 화면 모드 · V: 모드 순환 · Tab: 큰/작은 화면 바꾸기 · Q/E (PageUp/PageDown): 짐벌 위/아래 · Z/X: 짐벌 정면/아래(X는 실기 코스의 비상조작 단계에서만 비상 구호) · Home: 짐벌 기본값 · 마우스 드래그/휠/더블클릭: 조종자 시선·확대·정면 · 휠 누르고 위/아래: 눈높이(1.7~10m) · Backspace: 계속 연습에서 이번 바퀴 다시 · M: 비행 모드(GPS/자세) · R: 리셋 · C: 설정창 · 모델 파일(.glb/.fbx)을 창에 끌어다 놓으면 드론 교체</div>
+<div id="help">W/S: 상승/하강 · A/D: 반시계/시계 회전 · ↑/↓/←/→: 전진/후진/좌/우 · 1~4: 화면 모드 · V: 모드 순환 · Tab: 큰/작은 화면 바꾸기 · Q/E (PageUp/PageDown): 짐벌 위/아래 · Z/X: 짐벌 정면/아래(X는 실기 코스의 비상조작 단계에서만 비상 구호) · Home: 짐벌 기본값 · 마우스 드래그/휠/더블클릭: 조종자 시선·확대·정면 · 휠 누르고 위/아래: 눈높이(1.7~10m) · Backspace: 계속 연습에서 이번 바퀴 다시 · Enter: 한 단계가 끝난 뒤 다음 단계(기동)로 · M: 비행 모드(GPS/자세) · R: 리셋 · C: 설정창 · 모델 파일(.glb/.fbx)을 창에 끌어다 놓으면 드론 교체</div>
 <div id="helpDock" hidden><button id="helpBtn" type="button">키 안내 ▲</button><div id="helpKeys"></div></div>
 <div id="viewbar">
   <button id="menuBtn" title="Esc">☰ 메뉴</button>
@@ -25,7 +25,7 @@
 </div>
 <div id="frames"></div>
 <div id="course" hidden>
-  <div class="ch"><b id="cgroup"></b> <span id="cstep"></span> <span class="cbtns"><button id="cMenu">코스 선택</button><button id="cReport">결과</button><button id="cSkip">건너뛰기</button><button id="cRestart">처음부터</button><button id="cExit">종료</button></span></div>
+  <div class="ch"><b id="cgroup"></b> <span id="cstep"></span> <span class="cbtns"><button id="cMenu">코스 선택</button><button id="cReport">결과</button><button id="cSkip">건너뛰기</button><button id="cLoopEnd" hidden>연습 종료</button><button id="cRestart">처음부터</button><button id="cExit">종료</button></span></div>
   <div class="ct" id="ctitle"></div>
   <div class="mono" id="chint"></div>
   <label class="grid3" hidden><input type="checkbox">드론 시점 3×3 안내선</label>
@@ -190,6 +190,6 @@
   <div class="mono">.glb 권장 (.gltf는 외부 파일 참조가 있으면 불러오지 못할 수 있습니다). 모델의 앞쪽은 -Z 방향이어야 하며, 다르면 '방향 90° 회전'으로 맞춥니다.</div>
   </details>
 </div>
-
+
 </body>
 </html>
