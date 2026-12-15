@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>드론 시뮬레이터</title>
-  <script type="module" crossorigin src="./assets/index-CBkuK9o9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Dlporhim.css">
+  <script type="module" crossorigin src="./assets/index-DMY8cwDp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-LXSgd-b4.css">
 </head>
 <body>
 <div id="hud"></div>
-<div id="help">W/S: 상승/하강 · A/D: 반시계/시계 회전 · ↑/↓/←/→: 전진/후진/좌/우 · 1~4: 화면 모드 · V: 모드 순환 · Tab: 큰/작은 화면 바꾸기 · Q/E (PageUp/PageDown): 짐벌 위/아래 · Z/X: 짐벌 정면/아래(X는 실기 코스의 비상조작 단계에서만 비상 구호) · Home: 짐벌 기본값 · 마우스 드래그/휠/더블클릭: 조종자 시선·확대·정면 · 휠 누르고 위/아래: 눈높이(1.7~10m) · Backspace: 계속 연습에서 이번 바퀴 다시 · Enter: 한 단계가 끝난 뒤 다음 단계(기동)로 · M: 비행 모드(GPS/자세) · R: 리셋 · C: 설정창 · 모델 파일(.glb/.fbx)을 창에 끌어다 놓으면 드론 교체</div>
+<div id="help">W/S: 상승/하강 · A/D: 반시계/시계 회전 · ↑/↓/←/→: 전진/후진/좌/우 · 1~4: 화면 모드 · V: 모드 순환 · Tab: 큰/작은 화면 바꾸기 · Q/E (PageUp/PageDown): 짐벌 위/아래 · Z/X: 짐벌 정면/아래(X는 실기 코스의 비상조작 단계에서만 비상 구호) · Home: 짐벌 기본값 · 마우스 드래그/휠/더블클릭: 조종자 시선·확대·정면 · 휠 누르고 위/아래: 눈높이(1.7~10m) · Backspace: 계속 연습에서 이번 바퀴 다시 · Space: 점검 과제 비행에서 촬영 · Enter: 한 단계가 끝난 뒤 다음 단계(기동)로 · M: 비행 모드(GPS/자세) · R: 리셋 · C: 설정창 · 모델 파일(.glb/.fbx)을 창에 끌어다 놓으면 드론 교체</div>
 <div id="helpDock" hidden><button id="helpBtn" type="button">키 안내 ▲</button><div id="helpKeys"></div></div>
 <div id="viewbar">
   <button id="menuBtn" title="Esc">☰ 메뉴</button>
@@ -44,6 +44,15 @@
     <div class="cb" id="bDevZ" hidden><div><b>앞뒤</b> <span class="v">-</span> <span class="mono r">-</span></div><div class="track"><div class="zone"></div><i></i></div></div>
   </div>
 </div>
+<div id="insp" hidden>
+  <div class="ch"><b>점검 과제 비행</b> <span class="cbtns"><button id="iMenu">다른 코스</button><button id="iRestart">처음부터</button><button id="iExit">종료</button></span></div>
+  <div class="ct"><span id="iTitle"></span> <button type="button" id="iHintBtn" aria-expanded="false" aria-controls="iHint">설명 보기 ▼</button></div>
+  <div class="mono" id="iHint" hidden></div>
+  <div id="iList"></div>
+  <div class="mono" id="iLive"></div>
+</div>
+<div id="inspReport" hidden></div>
+<div id="shutter" hidden></div>
 <div id="freeCourseBar" hidden><span>코스 표시</span><button type="button" data-fc="">없음</button><button type="button" data-fc="full">실기</button><button type="button" data-fc="inhouse">사내</button></div>
 <div id="taClock" hidden></div>
 <div id="taNext" hidden></div>
@@ -57,6 +66,7 @@
 <div id="courseReport" hidden></div>
 <div id="courseMenu" hidden></div>
 <div id="mainMenu" hidden>
+  <div class="mm-ver" id="mmVer"></div>
   <div class="mm-card">
     <h1>드론 시뮬레이터</h1>
     <div class="mm-sub" id="mmSub"></div>
@@ -67,12 +77,13 @@
       <button data-act="basic"><b>1. 기초 비행 코스</b><small>조종 축 일부를 잠그고 하는 기초 훈련 코스 (엘리베이터 비행 등)</small></button>
       <button data-act="course"><b>2. 실기 코스 연습</b><small>1종 실기시험 코스 — 전체 또는 기동 하나를 골라 연습하고 결과를 확인합니다</small></button>
       <button data-act="inhouse"><b>3. 사내드론비행자격 실기평가</b><small>실기 코스와 같은 방식 — 비상조작과 정상접근 및 착륙을 뺀 이륙·정지·직진후진·삼각·원주·측풍접근 및 착륙. 전체 또는 기동 하나를 골라 연습합니다</small></button>
-      <button data-act="timeattack"><b>4. 타임어택</b><small>1종 실기시험 기동 8가지 중 하나를 골라 통과하는 시간을 재고, 시간과 통과 결과(S/U)를 함께 기록합니다</small></button>
-      <button data-act="free"><b>5. 자유 비행</b><small>자유롭게 날려 보며 조종과 시점을 익힙니다</small></button>
-      <button data-act="pad"><b>6. 조종기 설정·진단</b><small>조종기 연결 확인, 스틱 값 보기, DJI 조종기 연결</small></button>
+      <button data-act="inspect"><b>4. 점검 과제 비행</b><small>블록의 원기둥 6개 윗면에 커버가 씌워져 있는지, 드론으로 올라가 스페이스 키로 사진을 찍으며 점검합니다. 합격/불합격 없이 기록만 합니다</small></button>
+      <button data-act="timeattack"><b>5. 타임어택</b><small>1종 실기시험 기동 8가지 중 하나를 골라 통과하는 시간을 재고, 시간과 통과 결과(S/U)를 함께 기록합니다</small></button>
+      <button data-act="free"><b>6. 자유 비행</b><small>자유롭게 날려 보며 조종과 시점을 익힙니다</small></button>
+      <button data-act="pad"><b>7. 조종기 설정·진단</b><small>조종기 연결 확인, 스틱 값 보기, DJI 조종기 연결</small></button>
     </div>
     <div class="mm-foot"><span id="mmPad" class="mono"></span><button id="mmResume" hidden>비행으로 돌아가기 (Esc)</button></div>
-    <div class="mono mm-keys">숫자 1~6으로 선택 · 비행 중 Esc 또는 위쪽 ☰ 메뉴로 돌아옵니다 · C 설정창 · M 비행 모드 · 도움말은 화면 왼쪽 아래</div>
+    <div class="mono mm-keys">숫자 1~7로 선택 · 비행 중 Esc 또는 위쪽 ☰ 메뉴로 돌아옵니다 · C 설정창 · M 비행 모드 · 도움말은 화면 왼쪽 아래</div>
   </div>
 </div>
 <div id="diag" hidden>
