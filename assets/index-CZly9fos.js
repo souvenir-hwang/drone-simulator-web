@@ -3774,9 +3774,9 @@ ${t.weightClass} 구분 근거: ${t.mtowNote}
   <h2 style="margin:0">자유 비행</h2><div class="mm-sub">날아 볼 곳을 고르세요.</div>
   <div class="mm-btns">
     <button data-f="flat"><b>1. 평지 자유 비행</b><small>지금까지의 자유 비행입니다. 넓은 풀밭에서 자유롭게 날려 보며 조종과 시점을 익힙니다</small></button>
-    <button data-f="terrain"><b>2. 거제 지형 비행</b><small>거제 지형(동서 약 4km × 남북 약 3km)을 날아 봅니다. 평평한 육지에서 이륙하고, 지형은 통과할 수 없습니다. 바다·산이 있고 고도는 이륙 지점 기준입니다</small></button>
+    <button data-f="terrain" disabled><b>2. 거제 지형 비행</b><small>온라인 공개판에서는 쓸 수 없습니다 (PC판·설치판에서만)</small></button>
   </div>
-  <div class="mm-foot"><span class="mm-keys">숫자 1~2로 선택 · Esc: 메인 메뉴로</span><button id="fpBack">← 메인 메뉴</button></div></div>`,document.body.appendChild(QD);var $D=()=>{QD.hidden=!0},eO=e=>{$D(),e===`terrain`&&YD()},tO=()=>{$D(),mh.menuOpen||V(`menuBtn`).click()};for(let e of QD.querySelectorAll(`[data-f]`))e.onclick=()=>eO(e.dataset.f);V(`fpBack`).onclick=tO,addEventListener(`keydown`,e=>{if(QD.hidden)return;let t={Digit1:`flat`,Digit2:`terrain`}[e.code];t?(e.preventDefault(),eO(t)):e.code===`Escape`&&(mh.escUsed=!0,tO())});var nO=()=>{QD.hidden=!1},rO=$D,iO=document.createElement(`div`);iO.id=`taskPick`,iO.hidden=!0,iO.innerHTML=`<div class="mm-card">
+  <div class="mm-foot"><span class="mm-keys">숫자 1~2로 선택 · Esc: 메인 메뉴로</span><button id="fpBack">← 메인 메뉴</button></div></div>`,document.body.appendChild(QD);var $D=()=>{QD.hidden=!0},eO=e=>{e!==`terrain`&&($D(),e===`terrain`&&YD())},tO=()=>{$D(),mh.menuOpen||V(`menuBtn`).click()};for(let e of QD.querySelectorAll(`[data-f]`))e.onclick=()=>eO(e.dataset.f);V(`fpBack`).onclick=tO,addEventListener(`keydown`,e=>{if(QD.hidden)return;let t={Digit1:`flat`,Digit2:`terrain`}[e.code];t?(e.preventDefault(),eO(t)):e.code===`Escape`&&(mh.escUsed=!0,tO())});var nO=()=>{QD.hidden=!1},rO=$D,iO=document.createElement(`div`);iO.id=`taskPick`,iO.hidden=!0,iO.innerHTML=`<div class="mm-card">
   <h2 style="margin:0">점검 과제 비행</h2><div class="mm-sub">점검할 과제를 고르세요. 모두 스페이스 키로 촬영하며, 합격/불합격 없이 기록만 합니다.</div>
   <div class="mm-btns">
     <button data-t="cover"><b>1. 해양플랜트 Top 트러스 커버 검사</b><small>블록의 원기둥 6개 윗면에 커버가 씌워져 있는지, 드론으로 올라가 수직 아래로 사진을 찍으며 점검합니다</small></button>
